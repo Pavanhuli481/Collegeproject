@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGI IMS Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   <div class="header">
+        <div class="header-left">
+            <div class="emblem"><img src="logo.png" alt="aniket" width="50px" height="50px"></div>
+            <div class="header-title">Ministry of Skill Development And Entrepreneurship</div>
+        </div>
+        <div class="header-right">
+            <a href="#" class="header-link">+A</a>
+            <a href="#" class="header-link">A</a>
+            <a href="#" class="header-link">-A</a>
+            <span>|</span>
+            <a href="#" class="header-link">Terms & Conditions</a>
+            <span>|</span>
+            <a href="#" class="header-link">Privacy Policy</a>
+            <span>|</span>
+            <a href="#" class="header-link">📧 Support</a>
+            <a href="#" class="header-link">🔓 Login</a>
+            <a href="#" class="header-link">❓ FAQ</a>
+            <a href="#" class="header-link">❓ Help</a>
+            <a href="#" class="header-link">🗺️ SiteMap</a>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-item" style="color: aliceblue;"> <a href="https://ncvtmis.gov.in/Pages/Home.aspx">Home</a></div>
+        <div class="nav-item">ITI</div>
+        <div class="nav-item active">Trainee</div>
+        <div class="nav-item">Verification</div>
+        <div class="nav-item">Instructor</div>
+        <div class="nav-item">Examiner</div>
+        <div class="nav-item">Calendar</div>
+        <div class="nav-item">CFI</div>
+        <div class="nav-item">Help</div>
+        <div class="nav-item">Dashboard</div>
+        <div class="nav-item">Complaint Tool</div>
+    </div>
+
+    <div class="container">
+        <div class="page-title">Trainee MarkSheet</div>
+        
+        <div class="search-section">
+            <div class="search-header">Search Criteria</div>
+            <div class="search-body">
+                <form id="searchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Roll Number/Registration Number<span class="required">*</span></label>
+                            <input type="text" class="form-input" id="rollNumber" name="rollNumber" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Exam System<span class="required">*</span></label>
+                            <select class="form-select" id="examSystem" name="examSystem">
+                                <option value="">---Select---</option>
+                                <option value="semester">Semester</option>
+                                <option value="annual">Annual</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Semester<span class="required">*</span></label>
+                            <select class="form-select" id="semester" name="semester">
+                                <option value="">---select---</option>
+                                <option value="all">All</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="form-group"></div>
+                    </div>
+
+                    <div class="button-row">
+                        <button type="submit" class="btn btn-search">Search</button>
+                        <button type="button" class="btn btn-clear" id="clearBtn">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-left">
+            <div>© 2015 Ministry of Skill Development And Entrepreneurship, Government of India.</div>
+            <div>Suggested browser Microsoft Edge, Chrome, Firefox & Safari only.</div>
+        </div>
+        <div>
+            Total Hits : 1,818,469 | Yearly Hits : 7,387 | Monthly Hits : 7,387
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

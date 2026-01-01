@@ -1,0 +1,250 @@
+/* Results Page Specific Styles */
+
+.search-section.collapsed .search-body {
+    padding: 20px 30px;
+}
+
+.search-summary {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.summary-item {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.semester-dropdown {
+    padding: 5px 10px;
+    border: 1px solid #5a9fd4;
+    border-radius: 3px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.semester-dropdown:focus {
+    outline: none;
+    border-color: #4d89b3;
+}
+
+.summary-item strong {
+    color: #333;
+}
+
+.results-section {
+    margin-top: 20px;
+    border: 2px solid #5a9fd4;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.results-body {
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+/* Student Info Grid */
+.student-info-grid {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.info-row {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-item {
+    flex: 1;
+    padding: 12px 15px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+}
+
+.info-item:last-child {
+    border-right: none;
+}
+
+.info-item.wide {
+    flex: 2;
+}
+
+.info-item.empty {
+    background-color: #fafafa;
+}
+
+.info-label {
+    font-weight: bold;
+    color: #000;
+    white-space: nowrap;
+}
+
+.info-value {
+    color: #333;
+}
+
+/* Marks Table New Style */
+.marks-table-new {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 8 px;
+    text-align: center;
+    border: 1px solid black;
+}
+
+.marks-table-new thead {
+    background: linear-gradient(to bottom, #7db9e8, #5a9fd4);
+}
+
+.marks-table-new th {
+    color: white;
+    padding: 10px 8px;
+    border: 1px solid #4d89b3;
+    font-weight: bold;
+    text-align: center;
+}
+
+.marks-table-new td {
+    padding: 10px 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.marks-table-new tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.marks-table-new tbody tr:hover {
+    background-color: #e8f4f8;
+}
+
+.marks-table-new .paper-cell {
+    font-weight: bold;
+    background-color: #f0f0f0;
+}
+
+.marks-table-new .total-row {
+    background: linear-gradient(to bottom, #aad4f5, #7db9e8) !important;
+    font-weight: bold;
+}
+
+.marks-table-new .total-row td {
+    background: transparent !important;
+    font-weight: bold;
+    color: #000;
+}
+
+.all-semesters-table td,
+.all-semesters-table th {
+    border: 1px solid #000;
+}
+
+.all-semesters-table th,
+.all-semesters-table td {
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.all-semesters-table th {
+    background-color: #4d89b3;
+    padding: 10px 12px;
+    font-weight: bold;
+}
+
+.all-semesters-table {
+    border-collapse: collapse;
+}   
+/* Result Date */
+.result-date {
+    margin: 20px 0;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+.result-date strong {
+    color: #000;
+}
+
+/* Responsive Design for Results */
+@media (max-width: 1024px) {
+    .info-row {
+        flex-wrap: wrap;
+    }
+    
+    .info-item {
+        min-width: 50%;
+    }
+    
+    .info-item.wide {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .marks-table-new {
+        font-size: 11px;
+    }
+
+    .marks-table-new td,
+    .marks-table-new th {
+        padding: 6px 4px;
+    }
+
+    .results-body {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .search-summary {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .info-row {
+        flex-direction: column;
+    }
+    
+    .info-item {
+        min-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .info-item:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header-links-bottom,
+    .nav-bar,
+    .btn-primary,
+    .footer {
+        display: none;
+    }
+
+    .container {
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .marks-table-new,
+    .student-info-grid {
+        page-break-inside: avoid;
+    }
+}

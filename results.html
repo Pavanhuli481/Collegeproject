@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee MarkSheet - Results</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="results.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-top-row">
+            <div class="emblem"><img src="logo.png" alt="aniket" width="50px" height="50px"></div>
+            <div class="header-content">
+                <div class="header-title">Ministry of Skill Development And Entrepreneurship</div>
+                <div class="header-links-top">
+                    <a href="#">+A</a>
+                    <a href="#">A</a>
+                    <a href="#">-A</a>
+                    <span>|</span>
+                    <a href="#">Terms & Conditions</a>
+                    <span>|</span>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="header-links-bottom">
+            <a href="#">📧 Support</a>
+            <a href="#">🔓 Login</a>
+            <a href="#">❓ FAQ</a>
+            <a href="#">❓ Help</a>
+            <a href="#">🗺️ SiteMap</a>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-item"><a href="https://ncvtmis.gov.in/Pages/Home.aspx">Home</a></div>
+        <div class="nav-item">ITI</div>
+        <div class="nav-item active">Trainee</div>
+        <div class="nav-item">Verification</div>
+        <div class="nav-item">Instructor</div>
+        <div class="nav-item">Examiner</div>
+        <div class="nav-item">Calendar</div>
+        <div class="nav-item">CFI</div>
+        <div class="nav-item">Help</div>
+        <div class="nav-item">Dashboard</div>
+        <div class="nav-item">Complaint Tool</div>
+    </div>
+
+    <div class="container">
+        <div class="page-title">Trainee MarkSheet</div>
+        
+        <!-- Search Criteria Section -->
+        <div class="search-section collapsed">
+            <div class="search-header">Search Criteria</div>
+            <div class="search-body">
+                <div class="search-summary">
+                    <div class="summary-item">
+                        <strong>Roll Number/Registration Number:</strong> <span id="searchRollNumber">00170829027113</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Exam System:</strong> Semester
+                    </div>
+                    <div class="summary-item">
+                        <strong>Semester:</strong> 
+                        <select id="semesterSelect" class="semester-dropdown">
+                            <option value="all">All</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section - Shows for single semester -->
+        <div class="results-section" id="singleSemesterResults" style="display: none;">
+            <div class="search-header">Search Results</div>
+            <div class="results-body">
+                <!-- Student Details Grid -->
+                <div class="student-info-grid">
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">Roll Number:</span>
+                            <span class="info-value" id="rollNumber"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Trainee Name:</span>
+                            <span class="info-value" id="traineeName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Academic Session:</span>
+                            <span class="info-value" id="academicSession"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">Trade Name:</span>
+                            <span class="info-value" id="tradeName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Exam Session:</span>
+                            <span class="info-value" id="examSession"></span>
+                        </div>
+                        <div class="info-item empty"></div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">ITI Code:</span>
+                            <span class="info-value" id="itiCode"></span>
+                        </div>
+                        <div class="info-item wide">
+                            <span class="info-label">ITI Name:</span>
+                            <span class="info-value" id="itiName"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">Overall Result:</span>
+                            <span class="info-value" id="overallResult"></span>
+                        </div>
+                        <div class="info-item empty"></div>
+                        <div class="info-item empty"></div>
+                    </div>
+                </div>
+
+                <!-- Marks Table -->
+                <table class="marks-table-new">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Paper</th>
+                            <th colspan="3">Paper Max. Marks | Paper Min. Marks | Total Marks Secured</th>
+                            <th rowspan="2">Subject</th>
+                            <th colspan="3">Subject Max. Marks | Subject Min. Marks | Marks Secured</th>
+                        </tr>
+                        <tr>
+                            <th>Paper Max. Marks</th>
+                            <th>Paper Min. Marks</th>
+                            <th>Total Marks Secured</th>
+                            <th>Subject Max. Marks</th>
+                            <th>Subject Min. Marks</th>
+                            <th>Marks Secured</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+
+                <div class="result-date">
+                    <strong>Result Date:</strong> <span id="resultDate"></span>
+                </div>
+
+                <div class="button-center">
+                    <button class="btn btn-primary">Redirect To Answer Sheet</button>
+                </div>
+
+                <!-- Result Summary Box -->
+                <div class="result-summary">
+                    <div class="summary-header">Result Fetched for:</div>
+                    <div class="summary-content">
+                        <div>1. <strong>Roll No. / Registration No.:</strong> <span id="summaryRollNo"></span></div>
+                        <div>2. <strong>Exam System:</strong> Semester</div>
+                        <div>3. <strong>Semester:</strong> <span id="summarySemester"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Semesters Summary Table -->
+        <div class="results-section" id="allSemestersResults" style="display: none;">
+            <div class="search-header">Search Results</div>
+            <div class="results-body">
+                <!-- Student Details Grid -->
+                <div class="student-info-grid">
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">Roll Number:</span>
+                            <span class="info-value" id="allRollNumber"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Trainee Name:</span>
+                            <span class="info-value" id="allTraineeName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Academic Session:</span>
+                            <span class="info-value" id="allAcademicSession"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">Trade Name:</span>
+                            <span class="info-value" id="allTradeName"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Exam Session:</span>
+                            <span class="info-value" id="allExamSession"></span>
+                        </div>
+                        <div class="info-item empty"></div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">ITI Code:</span>
+                            <span class="info-value" id="allItiCode"></span>
+                        </div>
+                        <div class="info-item wide">
+                            <span class="info-label">ITI Name:</span>
+                            <span class="info-value" id="allItiName"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-item">
+                            <span class="info-label">Overall Result:</span>
+                            <span class="info-value" id="allOverallResult"></span>
+                        </div>
+                        <div class="info-item empty"></div>
+                        <div class="info-item empty"></div>
+                    </div>
+                </div>
+
+                <!-- All Semesters Summary Table -->
+                <table class="all-semesters-table"
+       style="border-collapse:collapse; width:100%; border:1px solid #000;">
+
+    <thead style="font-size: 16px ;">
+        <tr>
+            <th style="border:1px solid #000;">S.No.</th>
+            <th style="border:1px solid #000;">Semester</th>
+            <th style="border:1px solid #000;">Paper-I Max. Marks</th>
+            <th style="border:1px solid #000;">Paper-I Marks Secured</th>
+            <th style="border:1px solid #000;">Paper-II Max. Marks</th>
+            <th style="border:1px solid #000;">Paper-II Marks Secured</th>
+            <th style="border:1px solid #000;">Paper-III Max. Marks</th>
+            <th style="border:1px solid #000;">Paper-III Marks Secured</th>
+            <th style="border:1px solid #000;">Practical Max. Marks</th>
+            <th style="border:1px solid #000;">Practical Marks Secured</th>
+            <th style="border:1px solid #000;">Total Max. Marks</th>
+            <th style="border:1px solid #000;">Total Marks Secured</th>
+        </tr>
+    </thead>
+                    <tbody id="allSemestersTableBody" style="font-size: 13.5px; text-align: center;" >
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+
+                <div class="result-date">
+                    <strong>Result Date:</strong> <span id="allResultDate"></span>
+                </div>
+
+                <div class="button-center">
+                    <button class="btn btn-primary">Redirect To Answer Sheet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-left">
+            <div>© 2015 Ministry of Skill Development And Entrepreneurship, Government of India.</div>
+            <div>Suggested browser Microsoft Edge, Chrome, Firefox & Safari only.</div>
+        </div>
+        <div>
+            Total Hits : 1,818,469 | Yearly Hits : 7,387 | Monthly Hits : 7,387
+        </div>
+    </div>
+
+    <script src="results.js"></script>
+</body>
+</html>
